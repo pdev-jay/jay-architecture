@@ -1,0 +1,25 @@
+{
+  "jay-arch-write-guard": {
+    "PreToolUse": [
+      {
+        "matcher": "write_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ./scripts/guard_write.py",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "jay-arch-post-check": {
+    "PostInvocation": [
+      {
+        "type": "command",
+        "command": "python3 ./scripts/check_arch.py",
+        "timeout": 15
+      }
+    ]
+  }
+}
