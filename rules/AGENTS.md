@@ -85,6 +85,14 @@ Start with the fewest parts. Add one only when its trigger is true, and write th
 | Subfolder | A layer folder is over the file count (default 15) and its files group into sub-concepts | Do not split |
 | `core/<technology>` | A new technology arrives | — |
 
+## Bug-fix execution rule (enforcing F6, R8, R13, S2, P3)
+
+Apply this checklist before editing code for any bug or behaviour change:
+1. **Preserve `features/*/api/` public contracts (`R2`, `F2`)**: Do not break or delete functions/types exported by `features/*/api/` that `app/` or tests call.
+2. **Delete internal band-aids instead of adding `if/else` (`S2`, `F6`)**: Inside a Feature (`application/`, `domain/`, `data/`), delete obsolete mode branches, duplicate caller-side checks, and one-caller workaround flags instead of piling on new `if/else` conditions (before applying `F6` enum modelling, verify both modes actually need to exist).
+3. **Fix at the single owner (`R8`, `R4`)**: Never duplicate another Feature's business rule with string checks in a consumer Feature; delegate through the injected contract (`app/` Bridge) and fix the rule in its owning Feature.
+4. **No keyword mode-guessing, no derived mutable fields (`P3`), no error-swallowing sentinels (`R13`)**: Do not guess execution modes from natural-language keywords (`in text` / regex word lists); compute derived counts from the source collection instead of maintaining redundant counters; validate inputs at the boundary and raise explicit errors instead of returning `0`/sentinel values.
+
 ## Patch and risk patterns
 
 Check these when writing and when reviewing a change. The tests were green when each of these defects surfaced.
